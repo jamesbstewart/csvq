@@ -9,9 +9,14 @@ on:
     branches:
       - master
 
+concurrency:
+  group: coverage-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
 jobs:
   upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
     steps:
@@ -34,6 +39,7 @@ jobs:
           verbose: false
   fail:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
 
     steps:
